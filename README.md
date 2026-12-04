@@ -4,6 +4,8 @@ Hearing Calendar Kit turns manually entered hearing dates into an all-day `.ics`
 
 ## Quickstart
 
+Use the [device guide](docs/USER-GUIDE.md) for iPhone, Android, Mac, and Windows instructions. The GitHub release provides source code and a sample calendar. There is currently no hosted version of the app.
+
 ### Try a sample in your calendar
 
 1. Open the [synthetic sample](examples/quickstart-hearings.ics) and download the raw `.ics` file.
