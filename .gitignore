@@ -1,0 +1,12 @@
+# Keep planning and operation evidence local if this directory becomes a Git repository.
+.planning/
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+.env*
+!.env.example
+
+.build-*/
+NEW-CHAT-PROMPT.md
