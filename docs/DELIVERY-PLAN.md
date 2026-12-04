@@ -1,6 +1,6 @@
 # Delivery, verification and release plan
 
-**Status:** local MVP implemented and verified on 4 December 2026. Public release is awaiting a separate owner review.
+**Status:** the MVP source is public. The v0.1.0 tagged release is awaiting owner review.
 
 | Acceptance area | Local evidence |
 | --- | --- |
@@ -11,7 +11,7 @@
 | Accessibility | Chromium keyboard and focus checks, axe WCAG-level rules in review, and 360 CSS pixel reflow passed. The native date value was set by the harness. Manual date-picker entry, screen-reader review, and physical mobile checks are pending. |
 | Build and operations | Offline dependency install, seven core tests, typecheck, static build and two browser checks passed. The browser harness used no application server. |
 
-A third-party calendar engine and manual imports into consumer calendar apps remain unverified. The independent Python fixture reader tests the emitted subset only. A current dependency advisory review and final publication content review remain release gates.
+Both synthetic files passed import and readback in khal 0.14.1. Apple Calendar, Google Calendar and Outlook imports remain pending. See the [calendar compatibility matrix](CALENDAR-COMPATIBILITY.md) for the fixtures, test scope and client instructions. The locked npm dependencies returned zero vulnerabilities in the 4 December 2026 registry audit. Final publication content review remains pending.
 
 ## Milestone 0 — reconcile the design (half day)
 
