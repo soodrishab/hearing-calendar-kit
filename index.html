@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Hearing Calendar Kit</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <main id="main" tabindex="-1">
+    <header>
+      <h1>Hearing Calendar Kit</h1>
+      <p>Turn hearing dates you enter into an all-day calendar file.</p>
+      <p class="privacy">Your draft stays in this tab and clears when you refresh or close it. Check dates against your own records and leave out sensitive details.</p>
+    </header>
+
+    <noscript><p>This tool needs JavaScript to prepare a calendar file in your browser.</p></noscript>
+    <div class="workspace">
+      <section class="panel" id="editor" aria-labelledby="editor-heading" hidden>
+        <h2 id="editor-heading">Add a hearing</h2>
+        <form id="entry-form" autocomplete="off" novalidate>
+          <label for="date">Hearing date <span>(required)</span></label>
+          <input id="date" type="date" required aria-describedby="date-hint date-error">
+          <small id="date-hint">Enter a date from 1900 through 2100.</small>
+          <small id="date-error" class="error" hidden></small>
+
+          <label for="title">Event title <span>(optional)</span></label>
+          <input id="title" type="text" placeholder="Hearing" aria-describedby="title-hint title-error">
+          <small id="title-hint">Defaults to Hearing. Up to 120 characters.</small>
+          <small id="title-error" class="error" hidden></small>
+
+          <label for="alias">Reference alias <span>(optional)</span></label>
+          <input id="alias" type="text" aria-describedby="alias-hint alias-error" spellcheck="false">
+          <small id="alias-hint">Appears in the event description. Up to 80 characters.</small>
+          <small id="alias-error" class="error" hidden></small>
+
+          <label for="location">Location <span>(optional)</span></label>
+          <input id="location" type="text" aria-describedby="location-hint location-error" spellcheck="false">
+          <small id="location-hint">Up to 120 characters.</small>
+          <small id="location-error" class="error" hidden></small>
+
+          <div class="actions">
+            <button id="save" type="submit">Add hearing</button>
+            <button id="cancel-edit" type="button" class="secondary" hidden>Cancel edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" id="schedule" aria-labelledby="schedule-heading" hidden>
+        <h2 id="schedule-heading" tabindex="-1">Your hearings</h2>
+        <p id="count"></p>
+        <p id="empty">Add a date to start your calendar.</p>
+        <p id="review-notice" class="privacy" hidden>Check every date and field below. Importing this file may sync event details to your calendar provider. Reimporting may create duplicate events.</p>
+        <ol id="entries" class="entries"></ol>
+        <div class="actions">
+          <button id="review" type="button" disabled>Review export</button>
+          <button id="download" type="button" hidden>Download .ics</button>
+          <button id="back" type="button" class="secondary" hidden>Back to editing</button>
+        </div>
+      </section>
+    </div>
+    <p id="status" role="status" aria-atomic="true"></p>
+    <p id="problem" role="alert" aria-atomic="true"></p>
+  </main>
+</body>
+</html>
